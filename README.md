@@ -42,7 +42,7 @@ Siga os passos abaixo para rodar o projeto em sua máquina local:
 
 ### 2. Clonar o Repositório
 ```bash
-git clone https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+git clone https://github.com/alef-torres/mini-projeto-de-micro-servicos
 cd DesafioDeMicroServicos
 ```
 
