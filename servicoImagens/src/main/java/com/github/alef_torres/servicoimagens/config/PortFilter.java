@@ -16,11 +16,15 @@ public class PortFilter implements Filter {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         HttpServletResponse httpResponse = (HttpServletResponse) response;
 
+        // Verifica o cabeçalho "Gateway-Auth" (personalizado)
+        String authHeader = httpRequest.getHeader("Gateway-Auth");
+        
+        // Também verifica Origin/Referer para navegadores
         String origin = httpRequest.getHeader("Origin");
         String referer = httpRequest.getHeader("Referer");
 
-        // Verifica se a requisição vem do localhost:8080 (Gateway)
-        boolean isFromGateway = (origin != null && origin.startsWith("http://localhost:8080")) ||
+        boolean isFromGateway = "secret-gateway-key".equals(authHeader) ||
+                                (origin != null && origin.startsWith("http://localhost:8080")) ||
                                 (referer != null && referer.startsWith("http://localhost:8080"));
 
         if (isFromGateway || httpRequest.getMethod().equalsIgnoreCase("OPTIONS")) {
